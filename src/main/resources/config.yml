@@ -1,0 +1,77 @@
+################################################################################
+#                        TPA Plugin - Ayarlar / Config                         #
+################################################################################
+
+# TPA isteği bekleme süresi (saniye cinsinden)
+# Bu değeri değiştirerek cooldown süresini ayarlayabilirsin.
+tpa-cooldown-seconds: 15
+
+# TPA kabul edildikten sonra ışınlanma öncesi bekleme süresi (saniye)
+# Oyuncu bu süre içinde hareket ederse ışınlanma iptal edilir.
+teleport-warmup-seconds: 5
+
+# TPA isteğinin zaman aşımı süresi (saniye)
+# Bu süre içinde isteğe cevap verilmezse otomatik iptal olur.
+request-timeout-seconds: 60
+
+################################################################################
+#                                Mesajlar / Messages                           #
+################################################################################
+# Tüm sohbet mesajlarını buradan değiştirebilirsin.
+# Renk kodları için '&' kullan (örn: &a yeşil, &c kırmızı).
+# Kullanılabilen yer tutucular (placeholder) her mesajın yanında belirtilmiştir:
+#   %player%  -> ilgili oyuncunun adı
+#   %seconds% -> saniye değeri
+messages:
+
+  # Genel / komut hataları
+  player-only-command: "Bu komut sadece oyuncular tarafından kullanılabilir."
+  no-permission: "&cBu komutu kullanma izniniz yok."
+  player-not-found: "&cOyuncu bulunamadı veya çevrimiçi değil: &e%player%"
+
+  # /tpa kullanımı
+  tpa-usage: "&cKullanım: /tpa <oyuncu> | /tpa accept | /tpa deny"
+
+  # /tpahere kullanımı
+  tpahere-usage: "&cKullanım: /tpahere <oyuncu>"
+
+  # /tp (toggle) kullanımı
+  tptoggle-usage: "&cKullanım: /tp enable &7veya &c/tp disable"
+  tptoggle-invalid: "&cGeçersiz seçenek. Kullanım: /tp enable | /tp disable"
+
+  # TPA istek mantığı (TPAManager)
+  self-request: "&cKendine TPA isteği gönderemezsin!"
+  target-disabled-tpa: "&c%player% &7şu an TPA isteklerini kapatmış."
+  cooldown-active: "&cTekrar istek göndermek için &e%seconds% saniye &cbeklemelisin."
+  no-pending-request: "&cBekleyen bir TPA isteğin bulunmuyor."
+  requester-offline: "&cİsteği gönderen oyuncu artık çevrimiçi değil."
+  request-accepted-self: "&aTPA isteği kabul edildi!"
+  request-denied-self: "&cTPA isteği reddedildi."
+  teleport-cancelled-target-offline: "&cIşınlanma iptal edildi: hedef oyuncu çevrimiçi değil."
+  move-cancelled-teleport: "&cHareket ettiğin için ışınlanma iptal edildi!"
+  tpa-enabled: "&aTPA istekleri &eetkinleştirildi&a. Artık istek alabilirsin."
+  tpa-disabled: "&cTPA istekleri &edevre dışı bırakıldı&c. Artık istek alamazsın."
+
+  # Tıklanabilir TPA isteği mesajları (gönderilen tarafa görünür)
+  request-sent: "&aTPA isteği gönderildi → %player% için."
+  request-expires-info: "&7İstek &e%seconds% saniye &7içinde kabul edilmezse iptal olur."
+  request-accepted-by-other: "&a%player% TPA isteğini kabul etti!"
+  request-denied-by-other: "&c%player% TPA isteğini reddetti."
+  teleport-starting: "&eIşınlanma başlıyor... Hareket etme! &7(%seconds% saniye)"
+
+  # /tpa ve /tpahere açıklama metinleri (tıklanabilir mesaj üstünde)
+  tpa-description: "%player% sana ışınlanmak istiyor."
+  tpahere-description: "%player% seni kendine ışınlamak istiyor."
+  request-header: "\n&6[TPA İsteği] &f%player%\n"
+  accept-button: "  &a[✔ Kabul Et]"
+  accept-hover: "&aTPA isteğini kabul et"
+  deny-button: "&c[✘ Reddet]"
+  deny-hover: "&cTPA isteğini reddet"
+
+  # Işınlanma sonucu
+  teleported-self: "&aIşınlandın! → &e%player%"
+  teleported-target-notice: "&e%player% &asana ışınlandı."
+
+  # Zaman aşımı
+  request-timeout-self: "&7TPA isteğin &e%player%&7'e zaman aşımına uğradı."
+  request-timeout-other: "&7%player%&7'den gelen TPA isteği zaman aşımına uğradı."
